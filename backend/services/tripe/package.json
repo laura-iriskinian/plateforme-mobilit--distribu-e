@@ -1,0 +1,27 @@
+{
+  "name": "trips-service",
+  "version": "1.0.0",
+  "description": "Microservice Trips",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "echo \"Tests réalisés avec Postman\""
+  },
+  "keywords": [
+    "microservice",
+    "trips",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.22.1",
+    "mongoose": "^9.1.3",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
