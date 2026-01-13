@@ -1,0 +1,42 @@
+<div class="card card-pad">
+  <h1>Recherche de trajets</h1>
+  <p>Rechercher, filtrer et ouvrir le détail d’un trajet.</p>
+
+  <div class="row">
+    <div class="col">
+      <label>Départ</label>
+      <input class="input" [(ngModel)]="from" placeholder="Ex: Montpellier" />
+    </div>
+    <div class="col">
+      <label>Arrivée</label>
+      <input class="input" [(ngModel)]="to" placeholder="Ex: Lyon" />
+    </div>
+    <div class="col">
+      <label>Date</label>
+      <input class="input" [(ngModel)]="date" placeholder="YYYY-MM-DD" />
+    </div>
+  </div>
+
+  <div style="display:flex; gap:10px; margin-top:12px;">
+    <button class="btn btn-primary" (click)="page=1; search()">Rechercher</button>
+    <button class="btn btn-ghost" (click)="from=''; to=''; date=''; page=1; search()">Réinitialiser</button>
+  </div>
+
+  <hr class="sep" />
+
+  <app-loading *ngIf="loading"></app-loading>
+
+  <div *ngIf="!loading && errorMsg" class="card card-pad" style="border-color: rgba(255,77,109,0.45); background: rgba(255,77,109,0.12);">
+    {{ errorMsg }}
+  </div>
+
+  <div *ngIf="!loading && !errorMsg && items.length === 0" class="badge">Aucun trajet trouvé.</div>
+
+  <div class="row" style="margin-top:12px;" *ngIf="!loading && items.length > 0">
+    <app-trip-card class="col" *ngFor="let t of items" [trip]="t"></app-trip-card>
+  </div>
+
+  <div style="margin-top:12px;" *ngIf="!loading && total > limit">
+    <app-pagination [page]="page" [limit]="limit" [total]="total" (pageChange)="onPageChange($event)"></app-pagination>
+  </div>
+</div>

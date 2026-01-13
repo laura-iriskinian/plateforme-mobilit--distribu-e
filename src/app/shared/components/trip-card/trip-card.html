@@ -1,0 +1,12 @@
+<div class="card card-pad" style="height:100%;">
+  <h3 style="margin-bottom:6px;">{{ trip.from }} → {{ trip.to }}</h3>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <span class="badge">{{ trip.dateTime }}</span>
+    <span class="badge">Dispo: {{ trip.seatsAvailable }}/{{ trip.seatsTotal }}</span>
+    <span class="badge" *ngIf="trip.price != null">{{ trip.price }} €</span>
+  </div>
+
+  <div style="height:10px;"></div>
+
+  <a class="btn btn-primary" [routerLink]="['/trips', trip.id]">Voir le détail</a>
+</div>

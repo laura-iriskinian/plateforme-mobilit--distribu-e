@@ -1,0 +1,5 @@
+<div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;">
+  <button class="btn btn-ghost" (click)="prev()" [disabled]="page<=1">Précédent</button>
+  <span class="badge">Page {{ page }} / {{ pagesCount }}</span>
+  <button class="btn btn-ghost" (click)="next()" [disabled]="page>=pagesCount">Suivant</button>
+</div>

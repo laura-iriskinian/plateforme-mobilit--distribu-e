@@ -1,0 +1,24 @@
+<div class="card card-pad">
+  <app-loading *ngIf="loading"></app-loading>
+
+  <div *ngIf="!loading && errorMsg" class="errorBox">
+    {{ errorMsg }}
+  </div>
+
+  <ng-container *ngIf="!loading && trip as t">
+    <h1>{{ t.from }} → {{ t.to }}</h1>
+
+    <div class="badges">
+      <span class="badge">Départ: {{ t.dateTime }}</span>
+      <span class="badge">Places dispo: {{ t.seatsAvailable }} / {{ t.seatsTotal }}</span>
+      <span class="badge" *ngIf="t.price != null">Prix: {{ t.price }} €</span>
+    </div>
+
+    <p *ngIf="t.steps?.length">Étapes: {{ t.steps?.join(' – ') }}</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" [routerLink]="['/booking']" [queryParams]="{ tripId: t.id }">Réserver</a>
+      <a class="btn btn-ghost" routerLink="/">Retour</a>
+    </div>
+  </ng-container>
+</div>
